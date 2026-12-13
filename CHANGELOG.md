@@ -4,21 +4,78 @@ Todas as alterações relevantes deste projeto serão documentadas neste arquivo
 
 ---
 
-## [1.1.0] - Foundation Release
+# v1.2.0 - Google Forms Foundation
 
-### Adicionado
+Status:
 
-- Estrutura inicial do repositório
-- Pasta `src`
-- Pasta `docs`
-- Módulo `Main.gs`
-- Módulo `Constants.gs`
-- Módulo `Config.gs`
-- Módulo `Logger.gs`
-- Módulo `Validation.gs`
-- Módulo `Utils.gs`
-- Módulo `Tests.gs`
+Em desenvolvimento.
 
-### Status
+## Adicionado
 
-Primeira versão da fundação do projeto.
+### Google Forms
+
+- Criado `FormBuilder.gs`.
+- Criação automática de formulários.
+- Configuração de título e descrição.
+
+### Perguntas
+
+- Criado `Questions.gs`.
+- Suporte inicial para perguntas de texto.
+- Suporte inicial para perguntas de múltipla escolha.
+
+### Google Sheets
+
+- Criado `Spreadsheet.gs`.
+- Criação automática de planilhas.
+- Integração Forms → Sheets.
+
+### Pesquisa
+
+- Criado `Survey.gs`.
+- Orquestração do fluxo completo:
+  - criação do formulário;
+  - criação das perguntas;
+  - criação da planilha;
+  - conexão das respostas.
+
+### Testes
+
+- Adicionado teste inicial do fluxo Survey.
+
+---
+
+# v1.1.0 - Foundation Release
+
+Status:
+
+Concluído.
+
+## Adicionado
+
+- Estrutura inicial do repositório.
+- Organização modular do código.
+- Configuração centralizada.
+- Sistema de logs.
+- Validações.
+- Utilitários.
+- Testes iniciais.
+
+---
+
+# Próximas etapas
+
+## v1.2.x
+
+- Melhorar configuração das perguntas.
+- Criar modelo de questionário externo.
+- Evoluir testes automatizados.
+
+## v1.3.0
+
+- Dashboard inicial.
+- Indicadores de respostas.
+
+## v1.4.0
+
+- Análise inteligente com IA.
