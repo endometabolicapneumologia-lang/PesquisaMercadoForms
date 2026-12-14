@@ -1,5 +1,141 @@
 # Changelog
 
+## v1.8.0 - Experimentation Foundation
+
+### Added
+
+Nova camada de experimentação para transformar hipóteses validadas em testes mensuráveis.
+
+---
+
+## Experimentation Components
+
+Adicionados:
+
+- `ExperimentManager.gs`
+- `ExperimentDesign.gs`
+- `ABTesting.gs`
+- `PricingExperiment.gs`
+- `ResultAnalyzer.gs`
+- `TestsExperimentation.gs`
+
+---
+
+## Capabilities
+
+A plataforma agora suporta:
+
+- criação e gerenciamento de experimentos;
+- definição de hipóteses experimentais;
+- desenho de testes;
+- experimentos A/B;
+- experimentos de preço;
+- análise automática de resultados.
+
+---
+
+## Experiment Lifecycle
+
+Fluxo validado:
+
+```
+DRAFT
+
+↓
+
+RUNNING
+
+↓
+
+COMPLETED
+
+↓
+
+ANALYZED
+```
+
+---
+
+## Experiment Types
+
+Implementados:
+
+### A/B Testing
+
+Comparação entre alternativas:
+
+- mensagens;
+- ofertas;
+- funcionalidades.
+
+### Pricing Experiments
+
+Validação de:
+
+- preços;
+- planos;
+- modelos comerciais.
+
+---
+
+## Results
+
+Teste executado com sucesso:
+
+```
+A/B Test:
+
+Winner:
+B
+
+Score:
+A = 75
+B = 92
+
+
+Pricing Experiment:
+
+Recommended Price:
+49
+
+Expected Conversion:
+18%
+
+
+Result Analysis:
+
+Score:
+4.0
+
+Classification:
+SUCCESS
+```
+
+---
+
+## Architecture Evolution
+
+A plataforma agora suporta:
+
+```
+Validation Intelligence
+
+↓
+
+Experimentation Foundation
+
+↓
+
+Learning System
+```
+
+---
+
+Status:
+
+Ready for Release.
+# Changelog
+
 ## v1.7.0 - Validation Intelligence Foundation
 
 ### Added
