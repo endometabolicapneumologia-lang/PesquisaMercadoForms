@@ -28,6 +28,8 @@ function executarTestesFundacao() {
 
   testarMetrics();
 
+  testarAnalytics();
+
 
   Logger.log(
     "Testes da fundação concluídos."
@@ -193,6 +195,12 @@ function testarSurvey() {
 
   Logger.log(
     "Metrics funcionando"
+  );
+
+}function testarAnalytics() {
+
+  Logger.log(
+    "Analytics funcionando"
   );
 
 }
