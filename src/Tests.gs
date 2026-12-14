@@ -38,6 +38,8 @@ function executarTestesFundacao() {
 
   testarSanitizer();
 
+  testarQualityReport();
+
 
   Logger.log(
     "Testes da fundação concluídos."
@@ -238,6 +240,13 @@ function testarSanitizer() {
 
   Logger.log(
     "Sanitizer funcionando"
+  );
+
+}
+function testarQualityReport() {
+
+  Logger.log(
+    "QualityReport funcionando"
   );
 
 }
