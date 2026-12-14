@@ -8,7 +8,7 @@ Todas as alterações relevantes deste projeto serão documentadas neste arquivo
 
 Status:
 
-Em desenvolvimento.
+Concluído.
 
 ## Adicionado
 
