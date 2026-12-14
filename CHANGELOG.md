@@ -1,5 +1,31 @@
 # Changelog
 
+## v1.9.0 - Learning Intelligence Foundation
+
+### Added
+
+- LearningRepository.gs
+- InsightManager.gs
+- DecisionEngine.gs
+- KnowledgeGraph.gs
+- RecommendationEngine.gs
+- TestsLearningIntelligence.gs
+
+### New Capabilities
+
+A plataforma agora possui uma camada de aprendizado contínuo capaz de:
+
+- armazenar aprendizados históricos;
+- transformar resultados em insights;
+- relacionar conhecimento estratégico;
+- apoiar decisões baseadas em evidências;
+- recomendar próximas ações.
+
+### Architecture Evolution
+
+Novo fluxo:
+# Changelog
+
 ## v1.8.0 - Experimentation Foundation
 
 ### Added
