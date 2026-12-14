@@ -86,4 +86,6 @@ Responsável pela geração de relatórios.
 
 # Status
 
-v1.3.0 em desenvolvimento.
+Status
+
+v1.3.0 concluída.
