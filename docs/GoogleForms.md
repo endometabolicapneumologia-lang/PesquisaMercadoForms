@@ -92,4 +92,6 @@ Survey.create()
 
 # Status
 
-v1.2.0 em desenvolvimento.
+Status:
+
+v1.2.0 concluída.
