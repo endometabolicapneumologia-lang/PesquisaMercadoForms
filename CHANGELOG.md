@@ -33,7 +33,9 @@ DataQuality
 ↓
 QualityReport
 ↓
-Analytics / IA# v1.3.0 - Dashboard & Analytics Foundation
+Analytics / IA
+
+# v1.3.0 - Dashboard & Analytics Foundation
 
 Status:
 
