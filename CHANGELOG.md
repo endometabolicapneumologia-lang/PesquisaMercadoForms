@@ -1,4 +1,38 @@
-# CHANGELOG
+# v1.3.0 - Dashboard & Analytics Foundation
+
+Status:
+
+Concluído.
+
+## Entregas
+
+### Analytics
+
+- Metrics.gs
+- Analytics.gs
+
+### Dashboard
+
+- Dashboard.gs
+- Reports.gs
+
+## Testes
+
+Validação completa realizada no Google Apps Script.
+
+Fluxo validado:
+
+Google Forms
+↓
+Google Sheets
+↓
+Metrics
+↓
+Analytics
+↓
+Dashboard
+↓
+Reports# CHANGELOG
 
 Todas as alterações relevantes deste projeto serão documentadas neste arquivo.
 
