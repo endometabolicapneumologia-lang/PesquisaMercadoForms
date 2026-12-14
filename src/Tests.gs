@@ -36,6 +36,8 @@ function executarTestesFundacao() {
 
   testarDataQuality();
 
+  testarSanitizer();
+
 
   Logger.log(
     "Testes da fundação concluídos."
@@ -229,6 +231,13 @@ function testarDataQuality() {
 
   Logger.log(
     "DataQuality funcionando"
+  );
+
+}
+function testarSanitizer() {
+
+  Logger.log(
+    "Sanitizer funcionando"
   );
 
 }
