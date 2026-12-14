@@ -24,6 +24,8 @@ function executarTestesFundacao() {
 
   testarUtils();
 
+  testarSurvey();
+
 
   Logger.log(
     "Testes da fundação concluídos."
@@ -162,6 +164,30 @@ function testarUtils() {
       }
     )
   );
+/**
+ * Teste v1.2.0
+ * Criação completa da pesquisa.
+ */
+function testarSurvey() {
+
+
+  var resultado =
+    Survey.create();
+
+
+  Logger.log(
+    "Form ID: " +
+    resultado.formId
+  );
+
+
+  Logger.log(
+    "Spreadsheet ID: " +
+    resultado.spreadsheetId
+  );
+
+
+}
 
 
 }
