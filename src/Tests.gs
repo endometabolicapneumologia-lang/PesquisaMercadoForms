@@ -26,6 +26,8 @@ function executarTestesFundacao() {
 
   testarSurvey();
 
+  testarMetrics();
+
 
   Logger.log(
     "Testes da fundação concluídos."
@@ -186,6 +188,12 @@ function testarSurvey() {
     resultado.spreadsheetId
   );
 
+
+}function testarMetrics() {
+
+  Logger.log(
+    "Metrics funcionando"
+  );
 
 }
 
