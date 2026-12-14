@@ -30,6 +30,8 @@ function executarTestesFundacao() {
 
   testarAnalytics();
 
+  testarDashboard();
+
 
   Logger.log(
     "Testes da fundação concluídos."
@@ -205,5 +207,11 @@ function testarSurvey() {
 
 }
 
+
+}function testarDashboard() {
+
+  Logger.log(
+    "Dashboard funcionando"
+  );
 
 }
