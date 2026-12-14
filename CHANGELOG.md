@@ -1,3 +1,38 @@
+# Changelog
+
+## v1.6.0 - Market Intelligence Foundation
+
+### Added
+
+- Market Intelligence documentation.
+- Opportunity scoring strategy.
+- Respondent segmentation engine.
+- Pain mining analysis.
+- Market trends analysis.
+- Executive dashboard consolidation.
+- Automated tests for Market Intelligence modules.
+
+### Components
+
+Added:
+
+- `Segmentation.gs`
+- `PainMining.gs`
+- `OpportunityScore.gs`
+- `MarketTrends.gs`
+- `ExecutiveDashboard.gs`
+- `TestsMarketIntelligence.gs`
+
+### Documentation
+
+Added:
+
+- `docs/MarketIntelligence.md`
+- `docs/ScoringStrategy.md`
+
+### Validation
+
+Validated complete intelligence pipeline:
 # v1.5.0 - AI Analysis Foundation
 
 Status:
