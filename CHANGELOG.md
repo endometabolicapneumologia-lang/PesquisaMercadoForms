@@ -1,3 +1,39 @@
+# v1.4.0 - Data Quality Foundation
+
+Status:
+
+Concluído.
+
+## Entregas
+
+### Data Quality Engine
+
+- DataQuality.gs
+- Sanitizer.gs
+- QualityReport.gs
+
+## Documentação
+
+- DataQuality.md
+- ValidationRules.md
+
+## Validação
+
+Módulos testados no Google Apps Script.
+
+Fluxo:
+
+Google Forms
+↓
+Google Sheets
+↓
+Sanitizer
+↓
+DataQuality
+↓
+QualityReport
+↓
+Analytics / IA
 # v1.3.0 - Dashboard & Analytics Foundation
 
 Status:
