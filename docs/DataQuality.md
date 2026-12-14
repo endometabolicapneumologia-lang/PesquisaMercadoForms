@@ -93,4 +93,6 @@ Integração com:
 
 # Status
 
-v1.4.0 em desenvolvimento.
+# Status
+
+v1.4.0 concluída.
