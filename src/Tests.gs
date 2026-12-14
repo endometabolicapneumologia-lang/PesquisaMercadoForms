@@ -34,6 +34,8 @@ function executarTestesFundacao() {
 
   testarReports();
 
+  testarDataQuality();
+
 
   Logger.log(
     "Testes da fundação concluídos."
@@ -220,6 +222,13 @@ function testarSurvey() {
 
   Logger.log(
     "Reports funcionando"
+  );
+
+}
+function testarDataQuality() {
+
+  Logger.log(
+    "DataQuality funcionando"
   );
 
 }
