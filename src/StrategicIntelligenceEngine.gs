@@ -13,6 +13,9 @@
 var StrategicIntelligenceEngine = {
 
 
+  /**
+   * Create strategic intelligence entity
+   */
   create: function(data) {
 
     return {
@@ -43,8 +46,10 @@ var StrategicIntelligenceEngine = {
   },
 
 
+  /**
+   * Analyze strategic relevance
+   */
   analyze: function(entity) {
-
 
     var opportunityScore =
       this.calculateOpportunityScore(
@@ -80,13 +85,13 @@ var StrategicIntelligenceEngine = {
   },
 
 
+  /**
+   * Calculate opportunity impact
+   */
   calculateOpportunityScore: function(opportunities) {
 
-
     if (!opportunities.length) {
-
       return 0;
-
     }
 
 
@@ -105,13 +110,13 @@ var StrategicIntelligenceEngine = {
   },
 
 
+  /**
+   * Calculate recommendation strength
+   */
   calculateRecommendationScore: function(recommendations) {
 
-
     if (!recommendations.length) {
-
       return 0;
-
     }
 
 
@@ -131,6 +136,9 @@ var StrategicIntelligenceEngine = {
   },
 
 
+  /**
+   * Strategic priority classification
+   */
   calculatePriority: function(score) {
 
 
@@ -160,16 +168,18 @@ var StrategicIntelligenceEngine = {
   },
 
 
+  /**
+   * Summary
+   */
   summarize: function(entity) {
-
 
     return {
 
-      type:
-        entity.type,
+      id: entity.id,
 
-      status:
-        entity.status,
+      type: entity.type,
+
+      status: entity.status,
 
       strategicScore:
         entity.strategicScore,

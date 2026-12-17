@@ -1,3 +1,24 @@
+## [2.3.0] - Strategic Product Intelligence
+
+### Added
+
+- Added Strategic Intelligence Engine integration.
+- Added Product Strategy intelligence layer.
+- Added Roadmap Engine strategic planning module.
+- Added Decision Engine for evidence-based prioritization.
+- Added Strategic Product Intelligence automated tests.
+
+### Improved
+
+- Integrated product strategy workflow with EntityFactory architecture.
+- Improved decision flow based on market intelligence signals.
+- Expanded automated validation of strategic modules.
+
+### Tests
+
+- Added `TestsStrategicProductIntelligence.gs`.
+- Added execution entry point:
+  - `executarTestesStrategicProductIntelligence`
 ## [2.2.0] - YYYY-MM-DD
 
 ### Added
