@@ -1,3 +1,40 @@
+## [2.1.0] - Product Intelligence Expansion
+
+### Added
+
+- Added IntelligenceEngine module for market intelligence orchestration.
+- Added PatternDetector module for identifying recurring market signals.
+- Added InsightEngine module for transforming patterns into product insights.
+- Enhanced ProductScore with market intelligence signals.
+- Added marketEvidence scoring dimension.
+- Added customerPain scoring dimension.
+- Added aiConfidence scoring dimension.
+- Added Product Intelligence Expansion automated tests.
+- Added Product Intelligence Expansion architecture documentation.
+
+### Changed
+
+- Improved product prioritization using market intelligence data.
+- Expanded ProductScore calculation model.
+- Extended product decision support capabilities.
+
+### Technical
+
+- Added:
+  - `src/IntelligenceEngine.gs`
+  - `src/PatternDetector.gs`
+  - `src/InsightEngine.gs`
+  - `src/TestsProductIntelligenceExpansion.gs`
+
+- Updated:
+  - `src/ProductScore.gs`
+
+- Added documentation:
+  - `docs/ProductIntelligenceExpansion.md`
+
+### Validation
+
+Validated successfully through:
 ## [2.0.0] - 2026-12-17
 
 ### Added
