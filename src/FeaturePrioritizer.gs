@@ -4,63 +4,99 @@
  * FeaturePrioritizer.gs
  * ----------------------------------------------------------
  * Responsável pela priorização de funcionalidades.
+ *
+ * Utiliza EntityFactory para padronização das entidades.
  * ==========================================================
  */
 
 var FeaturePrioritizer = {
+
 
   /**
    * Cria uma funcionalidade.
    */
   create: function(data) {
 
-    return {
+    return EntityFactory.create(
+      "FEATURE",
+      {
 
-      id: Utilities.getUuid(),
+        name: data.name || "",
 
-      name: data.name || "",
+        description:
+          data.description || "",
 
-      description: data.description || "",
+        opportunity:
+          data.opportunity || null,
 
-      opportunity: data.opportunity || "",
+        customerValue:
+          data.customerValue || 0,
 
-      customerValue: data.customerValue || 0,
+        businessValue:
+          data.businessValue || 0,
 
-      businessValue: data.businessValue || 0,
+        strategicAlignment:
+          data.strategicAlignment || 0,
 
-      strategicAlignment: data.strategicAlignment || 0,
+        effort:
+          data.effort || 1,
 
-      effort: data.effort || 1,
+        risk:
+          data.risk || 0,
 
-      risk: data.risk || 0,
+        priority: 0,
 
-      priority: 0,
+        source:
+          "PRODUCT_INTELLIGENCE"
 
-      createdAt: new Date(),
-
-      updatedAt: new Date()
-
-    };
+      }
+    );
 
   },
 
+
   /**
-   * Calcula uma prioridade simples.
+   * Calcula prioridade da funcionalidade.
+   *
+   * Fórmula:
+   *
+   * (Valor Cliente +
+   *  Valor Negócio +
+   *  Alinhamento Estratégico)
+   * /
+   * Esforço
    */
   calculatePriority: function(feature) {
 
-    var value =
-      feature.customerValue +
-      feature.businessValue +
-      feature.strategicAlignment;
+    var data = feature.data;
 
-    feature.priority = value / feature.effort;
+
+    if (data.effort <= 0) {
+
+      data.priority = 0;
+
+      return feature;
+
+    }
+
+
+    var value =
+      data.customerValue +
+      data.businessValue +
+      data.strategicAlignment;
+
+
+    data.priority =
+      value / data.effort;
+
 
     feature.updatedAt = new Date();
+
 
     return feature;
 
   },
+
 
   /**
    * Ordena funcionalidades por prioridade.
@@ -69,26 +105,34 @@ var FeaturePrioritizer = {
 
     return features.sort(function(a, b) {
 
-      return b.priority - a.priority;
+      return b.data.priority -
+             a.data.priority;
 
     });
 
   },
+
 
   /**
    * Retorna a melhor funcionalidade.
    */
   best: function(features) {
 
-    if (!features || features.length === 0) {
+    if (!features ||
+        features.length === 0) {
+
       return null;
+
     }
 
+
     this.rank(features);
+
 
     return features[0];
 
   },
+
 
   /**
    * Resume uma funcionalidade.
@@ -97,22 +141,39 @@ var FeaturePrioritizer = {
 
     return {
 
-      id: feature.id,
+      id:
+        feature.id,
 
-      name: feature.name,
+      type:
+        feature.type,
 
-      priority: feature.priority,
+      name:
+        feature.data.name,
 
-      customerValue: feature.customerValue,
+      priority:
+        feature.data.priority,
 
-      businessValue: feature.businessValue,
+      customerValue:
+        feature.data.customerValue,
 
-      effort: feature.effort,
+      businessValue:
+        feature.data.businessValue,
 
-      risk: feature.risk
+      effort:
+        feature.data.effort,
+
+      risk:
+        feature.data.risk,
+
+      status:
+        feature.status,
+
+      version:
+        feature.version
 
     };
 
   }
+
 
 };
