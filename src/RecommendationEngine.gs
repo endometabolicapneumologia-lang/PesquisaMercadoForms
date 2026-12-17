@@ -1,9 +1,12 @@
 /**
  * ==========================================================
  * PesquisaMercadoForms
+ *
  * RecommendationEngine.gs
- * ----------------------------------------------------------
- * Motor de recomendações baseado em conhecimento.
+ *
+ * Version: 2.2.0
+ *
+ * Product Recommendation Engine
  * ==========================================================
  */
 
@@ -12,27 +15,59 @@ var RecommendationEngine = {
 
 
   /**
-   * Cria recomendação.
+   * Generate recommendation
    */
-  create: function(data) {
+  generate: function(opportunity) {
+
+
+    var action =
+      this.defineAction(
+        opportunity
+      );
 
 
     return {
 
+
+      type:
+        "PRODUCT_RECOMMENDATION",
+
+
       id:
         Utilities.getUuid(),
 
-      context:
-        data.context || "",
 
-      knowledge:
-        data.knowledge || [],
+      opportunity:
+        opportunity.title,
 
-      recommendations:
-        [],
 
-      createdAt:
-        new Date()
+      category:
+        opportunity.category,
+
+
+      action:
+        action,
+
+
+      priority:
+        opportunity.priority,
+
+
+      confidence:
+        this.calculateConfidence(
+          opportunity
+        ),
+
+
+      rationale:
+        this.generateRationale(
+          opportunity
+        ),
+
+
+      status:
+        "ACTIVE"
+
 
     };
 
@@ -41,37 +76,117 @@ var RecommendationEngine = {
 
 
   /**
-   * Adiciona recomendação.
+   * Define strategic action
    */
-  add: function(
-    engine,
-    recommendation
+  defineAction: function(
+    opportunity
   ) {
 
 
-    engine.recommendations.push(
-      recommendation
-    );
+    if (
+      opportunity.priority ===
+      "CRITICAL"
+    ) {
+
+      return "BUILD_NOW";
+
+    }
 
 
-    return engine;
+    if (
+      opportunity.priority ===
+      "HIGH"
+    ) {
+
+      return "VALIDATE_MVP";
+
+    }
+
+
+    if (
+      opportunity.priority ===
+      "MEDIUM"
+    ) {
+
+      return "RUN_EXPERIMENT";
+
+    }
+
+
+    return "MONITOR";
 
 
   },
 
 
   /**
-   * Prioriza recomendações.
+   * Calculate recommendation confidence
    */
-  prioritize: function(
-    engine
+  calculateConfidence: function(
+    opportunity
   ) {
 
 
-    return engine.recommendations.sort(
+    var confidence =
+
+      (
+        opportunity.score +
+        opportunity.confidence
+
+      )
+      /
+      20;
+
+
+
+    return Number(
+      confidence.toFixed(2)
+    );
+
+
+  },
+
+
+  /**
+   * Generate explanation
+   */
+  generateRationale: function(
+    opportunity
+  ) {
+
+
+    return (
+
+      "Opportunity '" +
+      opportunity.title +
+      "' prioritized based on " +
+
+      "market signal, customer pain, " +
+      "trend growth and business impact."
+
+    );
+
+
+  },
+
+
+  /**
+   * Rank recommendations
+   */
+  rank: function(
+    recommendations
+  ) {
+
+
+    return recommendations.sort(
       function(a, b) {
 
-        return b.score - a.score;
+
+        return (
+          b.confidence -
+          a.confidence
+        );
+
 
       }
     );
@@ -81,22 +196,33 @@ var RecommendationEngine = {
 
 
   /**
-   * Retorna melhor ação.
+   * Summary
    */
-  bestAction: function(
-    engine
+  summarize: function(
+    recommendation
   ) {
 
 
-    var list =
-      this.prioritize(
-        engine
-      );
+    return {
 
 
-    return list.length
-      ? list[0]
-      : null;
+      opportunity:
+        recommendation.opportunity,
+
+
+      action:
+        recommendation.action,
+
+
+      priority:
+        recommendation.priority,
+
+
+      confidence:
+        recommendation.confidence
+
+
+    };
 
 
   }
