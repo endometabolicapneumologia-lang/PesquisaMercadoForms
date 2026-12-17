@@ -3,9 +3,9 @@
  * PesquisaMercadoForms
  * ProductScore.gs
  * ----------------------------------------------------------
- * Calcula score consolidado de iniciativas de produto.
+ * Product scoring com sinais de mercado.
  *
- * Utiliza entidades padronizadas pelo EntityFactory.
+ * Version: 2.1.0
  * ==========================================================
  */
 
@@ -13,9 +13,10 @@ var ProductScore = {
 
 
   /**
-   * Cria um score de produto.
+   * Cria score de produto.
    */
   create: function(data) {
+
 
     return EntityFactory.create(
       "PRODUCT_SCORE",
@@ -24,26 +25,45 @@ var ProductScore = {
         target:
           data.target || "",
 
+
         impact:
           data.impact || 0,
+
 
         evidence:
           data.evidence || 0,
 
+
         confidence:
           data.confidence || 0,
+
 
         strategicAlignment:
           data.strategicAlignment || 0,
 
+
+        marketEvidence:
+          data.marketEvidence || 0,
+
+
+        customerPain:
+          data.customerPain || 0,
+
+
+        aiConfidence:
+          data.aiConfidence || 0,
+
+
         effort:
           data.effort || 1,
+
 
         score:
           0,
 
+
         source:
-          "PRODUCT_INTELLIGENCE"
+          "PRODUCT_INTELLIGENCE_V2"
 
       }
     );
@@ -52,22 +72,20 @@ var ProductScore = {
 
 
   /**
-   * Calcula score.
-   *
-   * Fórmula:
-   *
-   * (Impacto + Evidência + Confiança + Alinhamento)
-   * /
-   * Esforço
+   * Calcula score considerando sinais de mercado.
    */
   calculate: function(productScore) {
 
-    var data = productScore.data;
+
+    var data =
+      productScore.data;
 
 
     if (data.effort <= 0) {
 
+
       data.score = 0;
+
 
       return productScore;
 
@@ -75,14 +93,26 @@ var ProductScore = {
 
 
     var value =
+
       data.impact +
+
       data.evidence +
+
       data.confidence +
-      data.strategicAlignment;
+
+      data.strategicAlignment +
+
+      data.marketEvidence +
+
+      data.customerPain +
+
+      data.aiConfidence;
+
 
 
     data.score =
       value / data.effort;
+
 
 
     productScore.updatedAt =
@@ -95,14 +125,17 @@ var ProductScore = {
 
 
   /**
-   * Compara scores.
+   * Ordena produtos por score.
    */
   rank: function(scores) {
 
-    return scores.sort(function(a, b) {
+
+    return scores.sort(function(a,b){
+
 
       return b.data.score -
              a.data.score;
+
 
     });
 
@@ -110,12 +143,14 @@ var ProductScore = {
 
 
   /**
-   * Retorna o melhor score.
+   * Melhor oportunidade.
    */
   best: function(scores) {
 
+
     if (!scores ||
         scores.length === 0) {
+
 
       return null;
 
@@ -131,29 +166,49 @@ var ProductScore = {
 
 
   /**
-   * Resume score.
+   * Resumo.
    */
   summarize: function(productScore) {
 
+
     return {
+
 
       id:
         productScore.id,
 
+
       type:
         productScore.type,
+
 
       target:
         productScore.data.target,
 
+
       score:
         productScore.data.score,
+
+
+      marketEvidence:
+        productScore.data.marketEvidence,
+
+
+      customerPain:
+        productScore.data.customerPain,
+
+
+      aiConfidence:
+        productScore.data.aiConfidence,
+
 
       status:
         productScore.status,
 
+
       version:
         productScore.version
+
 
     };
 
