@@ -4,133 +4,196 @@
  * RoadmapEngine.gs
  * ----------------------------------------------------------
  * Organiza funcionalidades priorizadas em um roadmap.
+ *
+ * Utiliza EntityFactory para padronização das entidades.
  * ==========================================================
  */
 
 var RoadmapEngine = {
+
 
   /**
    * Cria um roadmap.
    */
   create: function(data) {
 
-    return {
+    return EntityFactory.create(
+      "ROADMAP",
+      {
 
-      id: Utilities.getUuid(),
+        name:
+          data.name || "",
 
-      name: data.name || "",
+        objective:
+          data.objective || "",
 
-      objective: data.objective || "",
+        now: [],
 
-      now: [],
+        next: [],
 
-      next: [],
+        later: [],
 
-      later: [],
+        source:
+          "PRODUCT_INTELLIGENCE"
 
-      createdAt: new Date(),
-
-      updatedAt: new Date()
-
-    };
+      }
+    );
 
   },
 
+
   /**
-   * Adiciona uma funcionalidade em uma fase.
+   * Adiciona uma funcionalidade
+   * em uma fase do roadmap.
    */
   addFeature: function(roadmap, feature, phase) {
 
-    phase = (phase || "").toUpperCase();
+    var data = roadmap.data;
+
+    phase =
+      (phase || "").toUpperCase();
+
 
     switch (phase) {
 
       case "NOW":
-        roadmap.now.push(feature);
+
+        data.now.push(feature);
+
         break;
+
 
       case "NEXT":
-        roadmap.next.push(feature);
+
+        data.next.push(feature);
+
         break;
+
 
       case "LATER":
-        roadmap.later.push(feature);
+
+        data.later.push(feature);
+
         break;
 
+
       default:
-        throw new Error("Fase inválida: " + phase);
+
+        throw new Error(
+          "Fase inválida: " + phase
+        );
 
     }
 
+
     roadmap.updatedAt = new Date();
+
 
     return roadmap;
 
   },
 
+
   /**
-   * Gera automaticamente um roadmap
+   * Gera roadmap automaticamente
    * baseado na prioridade.
    */
   generate: function(features) {
 
+
     var roadmap = this.create({
 
-      name: "Roadmap Automático",
+      name:
+        "Roadmap Automático",
 
-      objective: "Roadmap gerado pelo Product Intelligence"
+      objective:
+        "Roadmap gerado pelo Product Intelligence"
 
     });
+
 
     features.sort(function(a, b) {
 
-      return b.priority - a.priority;
+      return b.data.priority -
+             a.data.priority;
 
     });
 
-    for (var i = 0; i < features.length; i++) {
+
+    for (
+      var i = 0;
+      i < features.length;
+      i++
+    ) {
+
 
       if (i < 3) {
 
-        roadmap.now.push(features[i]);
+        roadmap.data.now.push(
+          features[i]
+        );
+
 
       } else if (i < 6) {
 
-        roadmap.next.push(features[i]);
+        roadmap.data.next.push(
+          features[i]
+        );
+
 
       } else {
 
-        roadmap.later.push(features[i]);
+        roadmap.data.later.push(
+          features[i]
+        );
 
       }
 
     }
 
+
     roadmap.updatedAt = new Date();
+
 
     return roadmap;
 
   },
 
+
   /**
-   * Retorna estatísticas.
+   * Retorna resumo do roadmap.
    */
   summarize: function(roadmap) {
 
     return {
 
-      id: roadmap.id,
+      id:
+        roadmap.id,
 
-      name: roadmap.name,
+      type:
+        roadmap.type,
 
-      now: roadmap.now.length,
+      name:
+        roadmap.data.name,
 
-      next: roadmap.next.length,
+      now:
+        roadmap.data.now.length,
 
-      later: roadmap.later.length
+      next:
+        roadmap.data.next.length,
+
+      later:
+        roadmap.data.later.length,
+
+      status:
+        roadmap.status,
+
+      version:
+        roadmap.version
 
     };
 
   }
+
 
 };
