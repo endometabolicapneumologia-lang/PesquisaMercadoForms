@@ -4,92 +4,129 @@
  * ProductStrategy.gs
  * ----------------------------------------------------------
  * Estratégia de Produto baseada em evidências.
+ *
+ * Utiliza EntityFactory para padronização das entidades.
  * ==========================================================
  */
 
 var ProductStrategy = {
 
+
+  /**
+   * Cria uma estratégia de produto.
+   */
   create: function(data) {
 
-    return {
+    return EntityFactory.create(
+      "PRODUCT_STRATEGY",
+      {
 
-      id: Utilities.getUuid(),
+        name: data.name || "",
 
-      name: data.name || "",
+        objective: data.objective || "",
 
-      objective: data.objective || "",
+        targetSegment: data.targetSegment || "",
 
-      targetSegment: data.targetSegment || "",
+        opportunities: data.opportunities || [],
 
-      opportunities: data.opportunities || [],
+        initiatives: data.initiatives || [],
 
-      initiatives: data.initiatives || [],
+        metrics: data.metrics || {},
 
-      metrics: data.metrics || {},
+        source: "PRODUCT_INTELLIGENCE"
 
-      status: data.status || "DRAFT",
-
-      createdAt: new Date(),
-
-      updatedAt: new Date()
-
-    };
+      }
+    );
 
   },
 
+
+  /**
+   * Adiciona uma oportunidade.
+   */
   addOpportunity: function(strategy, opportunity) {
 
-    strategy.opportunities.push(opportunity);
+    strategy.data.opportunities.push(opportunity);
+
     strategy.updatedAt = new Date();
 
     return strategy;
 
   },
 
+
+  /**
+   * Adiciona uma iniciativa.
+   */
   addInitiative: function(strategy, initiative) {
 
-    strategy.initiatives.push(initiative);
+    strategy.data.initiatives.push(initiative);
+
     strategy.updatedAt = new Date();
 
     return strategy;
 
   },
 
+
+  /**
+   * Atualiza métricas.
+   */
   updateMetrics: function(strategy, metrics) {
 
-    strategy.metrics = metrics;
+    strategy.data.metrics = metrics;
+
     strategy.updatedAt = new Date();
 
     return strategy;
 
   },
 
+
+  /**
+   * Altera status da estratégia.
+   */
   setStatus: function(strategy, status) {
 
-    strategy.status = status;
-    strategy.updatedAt = new Date();
-
-    return strategy;
+    return EntityFactory.setStatus(
+      strategy,
+      status
+    );
 
   },
 
+
+  /**
+   * Retorna resumo da estratégia.
+   */
   summarize: function(strategy) {
 
     return {
 
       id: strategy.id,
 
-      name: strategy.name,
+      type: strategy.type,
 
-      objective: strategy.objective,
+      name: strategy.data.name,
 
-      opportunities: strategy.opportunities.length,
+      objective: strategy.data.objective,
 
-      initiatives: strategy.initiatives.length,
+      opportunities:
+        strategy.data.opportunities.length,
 
-      status: strategy.status
+      initiatives:
+        strategy.data.initiatives.length,
+
+      status: strategy.status,
+
+      version: strategy.version
 
     };
+
+  }
+
+
+};
 
   }
 
