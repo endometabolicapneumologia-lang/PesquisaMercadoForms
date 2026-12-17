@@ -1,4 +1,36 @@
-# Changelog
+## [2.0.0] - 2026-12-17
+
+### Added
+
+- Created EntityFactory module for standardized entities.
+- Added ProductScore module for consolidated product scoring.
+- Added TestsProductIntelligence module.
+- Introduced Product Intelligence Foundation architecture.
+
+### Refactored
+
+- Refactored ProductStrategy to use EntityFactory.
+- Refactored OpportunityEngine to use EntityFactory.
+- Refactored FeaturePrioritizer to use EntityFactory.
+- Refactored RoadmapEngine to use EntityFactory.
+
+### Architecture
+
+Introduced a standardized entity model:
+
+- id
+- type
+- status
+- version
+- createdAt
+- updatedAt
+- metadata
+- data
+
+### Validation
+
+- Product Intelligence Foundation integration tests completed successfully.
+- EntityFactory, Strategy, Opportunity, Feature, Roadmap and Score modules validated.# Changelog
 
 ## v1.9.0 - Learning Intelligence Foundation
 
