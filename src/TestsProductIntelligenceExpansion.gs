@@ -10,7 +10,11 @@
 var TestsProductIntelligenceExpansion = {
 
 
+  /**
+   * Executa todos os testes.
+   */
   runAll: function() {
+
 
     Logger.log(
       "Iniciando Product Intelligence Expansion Tests"
@@ -19,9 +23,12 @@ var TestsProductIntelligenceExpansion = {
 
     this.testIntelligenceEngine();
 
+
     this.testPatternDetector();
 
+
     this.testInsightEngine();
+
 
     this.testProductScoreV2();
 
@@ -33,19 +40,25 @@ var TestsProductIntelligenceExpansion = {
   },
 
 
+  /**
+   * Testa IntelligenceEngine.
+   */
   testIntelligenceEngine: function() {
+
 
     var analysis =
       IntelligenceEngine.create({
 
-        source: "SURVEY",
+        source:
+          "SURVEY",
 
-        records: [
-          {
-            problema:
-              "Dificuldade com orçamento"
-          }
-        ]
+        records:
+          [
+            {
+              problema:
+                "Dificuldade com orçamento"
+            }
+          ]
 
       });
 
@@ -55,16 +68,45 @@ var TestsProductIntelligenceExpansion = {
     );
 
 
+    IntelligenceEngine.addPattern(
+      analysis,
+      {
+        category:
+          "ORCAMENTO"
+      }
+    );
+
+
+    IntelligenceEngine.addInsight(
+      analysis,
+      {
+        title:
+          "Automação de orçamento"
+      }
+    );
+
+
+    IntelligenceEngine.calculateConfidence(
+      analysis
+    );
+
+
     Logger.log(
+
       IntelligenceEngine.summarize(
         analysis
       )
+
     );
 
   },
 
 
+  /**
+   * Testa PatternDetector.
+   */
   testPatternDetector: function() {
+
 
     var records = [
 
@@ -76,6 +118,11 @@ var TestsProductIntelligenceExpansion = {
       {
         resposta:
           "Preciso melhorar minha agenda"
+      },
+
+      {
+        resposta:
+          "Meu orçamento é muito demorado"
       }
 
     ];
@@ -87,11 +134,29 @@ var TestsProductIntelligenceExpansion = {
       );
 
 
-    Logger.log(patterns);
+    Logger.log(
+      patterns.length
+    );
+
+
+    if (patterns.length > 0) {
+
+      Logger.log(
+
+        PatternDetector.summarize(
+          patterns[0]
+        )
+
+      );
+
+    }
 
   },
 
 
+  /**
+   * Testa InsightEngine.
+   */
   testInsightEngine: function() {
 
 
@@ -102,7 +167,7 @@ var TestsProductIntelligenceExpansion = {
           "ORCAMENTO",
 
         description:
-          "Problema recorrente",
+          "Problema recorrente de orçamento",
 
         occurrences:
           10,
@@ -123,14 +188,19 @@ var TestsProductIntelligenceExpansion = {
 
 
     Logger.log(
+
       InsightEngine.summarize(
         insight
       )
+
     );
 
   },
 
 
+  /**
+   * Testa ProductScore v2.
+   */
   testProductScoreV2: function() {
 
 
@@ -140,26 +210,34 @@ var TestsProductIntelligenceExpansion = {
         target:
           "Orçamento Inteligente",
 
+
         impact:
           5,
+
 
         evidence:
           5,
 
+
         confidence:
           5,
+
 
         strategicAlignment:
           5,
 
+
         marketEvidence:
           5,
+
 
         customerPain:
           5,
 
+
         aiConfidence:
           4,
+
 
         effort:
           2
@@ -173,9 +251,11 @@ var TestsProductIntelligenceExpansion = {
 
 
     Logger.log(
+
       ProductScore.summarize(
         score
       )
+
     );
 
   }
