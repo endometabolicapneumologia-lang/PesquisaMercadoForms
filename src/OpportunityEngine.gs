@@ -4,89 +4,111 @@
  * OpportunityEngine.gs
  * ----------------------------------------------------------
  * Identifica, avalia e prioriza oportunidades de produto.
+ *
+ * Utiliza EntityFactory para padronização das entidades.
  * ==========================================================
  */
 
 var OpportunityEngine = {
+
 
   /**
    * Cria uma oportunidade.
    */
   create: function(data) {
 
-    return {
+    return EntityFactory.create(
+      "OPPORTUNITY",
+      {
 
-      id: Utilities.getUuid(),
+        title: data.title || "",
 
-      title: data.title || "",
+        description: data.description || "",
 
-      description: data.description || "",
+        segment: data.segment || "",
 
-      segment: data.segment || "",
+        impact: data.impact || 0,
 
-      impact: data.impact || 0,
+        confidence: data.confidence || 0,
 
-      confidence: data.confidence || 0,
+        effort: data.effort || 1,
 
-      effort: data.effort || 0,
+        priority: 0,
 
-      priority: 0,
+        evidence: data.evidence || [],
 
-      evidence: data.evidence || [],
+        source: "PRODUCT_INTELLIGENCE"
 
-      createdAt: new Date(),
-
-      updatedAt: new Date()
-
-    };
+      }
+    );
 
   },
 
+
   /**
-   * Calcula prioridade usando uma fórmula simples.
+   * Calcula prioridade da oportunidade.
+   *
+   * Fórmula:
+   * (Impacto x Confiança) / Esforço
    */
   calculatePriority: function(opportunity) {
 
-    if (opportunity.effort <= 0) {
-      opportunity.priority = 0;
+    var data = opportunity.data;
+
+
+    if (data.effort <= 0) {
+
+      data.priority = 0;
+
       return opportunity;
+
     }
 
-    opportunity.priority =
-      (opportunity.impact * opportunity.confidence) /
-      opportunity.effort;
+
+    data.priority =
+      (data.impact * data.confidence) /
+      data.effort;
+
 
     opportunity.updatedAt = new Date();
+
 
     return opportunity;
 
   },
 
+
   /**
-   * Adiciona uma evidência.
+   * Adiciona evidência.
    */
   addEvidence: function(opportunity, evidence) {
 
-    opportunity.evidence.push(evidence);
+    opportunity.data.evidence.push(evidence);
+
     opportunity.updatedAt = new Date();
+
 
     return opportunity;
 
   },
 
+
   /**
-   * Ordena oportunidades pela prioridade.
+   * Ordena oportunidades por prioridade.
    */
   rank: function(opportunities) {
 
     return opportunities.sort(function(a, b) {
-      return b.priority - a.priority;
+
+      return b.data.priority - a.data.priority;
+
     });
 
   },
 
+
   /**
-   * Retorna um resumo.
+   * Retorna resumo.
    */
   summarize: function(opportunity) {
 
@@ -94,17 +116,32 @@ var OpportunityEngine = {
 
       id: opportunity.id,
 
-      title: opportunity.title,
+      type: opportunity.type,
 
-      priority: opportunity.priority,
+      title: opportunity.data.title,
 
-      impact: opportunity.impact,
+      priority: opportunity.data.priority,
 
-      confidence: opportunity.confidence,
+      impact: opportunity.data.impact,
 
-      effort: opportunity.effort
+      confidence:
+        opportunity.data.confidence,
+
+      effort:
+        opportunity.data.effort,
+
+      status:
+        opportunity.status,
+
+      version:
+        opportunity.version
 
     };
+
+  }
+
+
+};
 
   }
 
