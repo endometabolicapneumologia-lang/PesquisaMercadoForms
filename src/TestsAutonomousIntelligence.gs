@@ -1,140 +1,122 @@
-/**
- * ==========================================================
- * PesquisaMercadoForms
- *
- * TestsAutonomousIntelligence.gs
- *
- * Version: 2.6.0
- *
- * Autonomous Market Intelligence Tests
- * ==========================================================
- */
-
-var TestsAutonomousIntelligence = {
+runAll: function() {
 
 
-  runAll: function() {
+  Logger.log(
+    "Iniciando Autonomous Market Intelligence Tests"
+  );
 
 
-    Validation.logInfo(
-      "Iniciando Autonomous Market Intelligence Tests"
+  var monitor =
+    MarketMonitor.create({
+      observations: [
+        "Aumento da demanda por orçamento",
+        "Clientes buscando gestão simples"
+      ]
+    });
+
+
+  monitor =
+    MarketMonitor.analyze(
+      monitor
     );
 
 
-    var monitor =
-      MarketMonitor.create({
-        observations: [
-          "Aumento da demanda por orçamento",
-          "Clientes buscando gestão simples"
-        ]
-      });
+  Logger.log(
+    MarketMonitor.summarize(
+      monitor
+    )
+  );
 
 
-    monitor =
-      MarketMonitor.analyze(
-        monitor
-      );
+  var detector =
+    SignalDetector.create({
+      inputs:
+        monitor.data.signals
+    });
 
 
-    Logger.log(
-      MarketMonitor.summarize(
-        monitor
-      )
+  detector =
+    SignalDetector.analyze(
+      detector
     );
 
 
-    var detector =
-      SignalDetector.create({
-        inputs:
-          monitor.data.signals
-      });
+  Logger.log(
+    SignalDetector.summarize(
+      detector
+    )
+  );
 
 
-    detector =
-      SignalDetector.analyze(
-        detector
-      );
+  var recommendation =
+    AutoRecommendationEngine.create({
+      signals:
+        detector.data.signals
+    });
 
 
-    Logger.log(
-      SignalDetector.summarize(
-        detector
-      )
+  recommendation =
+    AutoRecommendationEngine.analyze(
+      recommendation
     );
 
 
-    var recommendation =
-      AutoRecommendationEngine.create({
-        signals:
-          detector.data.signals
-      });
+  Logger.log(
+    AutoRecommendationEngine.summarize(
+      recommendation
+    )
+  );
 
 
-    recommendation =
-      AutoRecommendationEngine.analyze(
-        recommendation
-      );
+  var learning =
+    LearningLoop.create({
+      decisions:
+        recommendation.data.recommendations
+    });
 
 
-    Logger.log(
-      AutoRecommendationEngine.summarize(
-        recommendation
-      )
+  LearningLoop.addOutcome(
+    learning,
+    "Recomendação validada"
+  );
+
+
+  learning =
+    LearningLoop.analyze(
+      learning
     );
 
 
-    var learning =
-      LearningLoop.create({
-        decisions:
-          recommendation.data.recommendations
-      });
+  Logger.log(
+    LearningLoop.summarize(
+      learning
+    )
+  );
 
 
-    LearningLoop.addOutcome(
-      learning,
-      "Recomendação validada"
+  var optimizer =
+    StrategyOptimizer.create({
+      strategies:
+        recommendation.data.recommendations
+    });
+
+
+  optimizer =
+    StrategyOptimizer.analyze(
+      optimizer
     );
 
 
-    learning =
-      LearningLoop.analyze(
-        learning
-      );
+  Logger.log(
+    StrategyOptimizer.summarize(
+      optimizer
+    )
+  );
 
 
-    Logger.log(
-      LearningLoop.summarize(
-        learning
-      )
-    );
+  Logger.log(
+    "Autonomous Market Intelligence funcionando"
+  );
 
 
-    var optimizer =
-      StrategyOptimizer.create({
-        strategies:
-          recommendation.data.recommendations
-      });
-
-
-    optimizer =
-      StrategyOptimizer.analyze(
-        optimizer
-      );
-
-
-    Logger.log(
-      StrategyOptimizer.summarize(
-        optimizer
-      )
-    );
-
-
-    Validation.logInfo(
-      "Autonomous Market Intelligence funcionando"
-    );
-
-
-  }
-
-
-};
+}
