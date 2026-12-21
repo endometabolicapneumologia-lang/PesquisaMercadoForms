@@ -1,4 +1,24 @@
-## [2.4.0] - Strategic Market Intelligence Expansion
+## [2.5.0] - AI Strategic Decision Intelligence
+
+### Added
+
+- AI Insight Engine module
+- Decision Advisor module
+- Market Prediction module
+- Strategy Generator module
+- AI Executive Report module
+- AI Decision Intelligence automated tests
+
+### Validation
+
+- Apps Script integration tests executed successfully
+- AI Strategic Decision Intelligence suite completed
+
+### Architecture
+
+- Added AI decision intelligence layer
+- Integrated insights, predictions and strategic recommendations
+- Expanded strategic analysis capabilities## [2.4.0] - Strategic Market Intelligence Expansion
 
 ### Added
 
