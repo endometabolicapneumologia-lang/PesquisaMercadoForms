@@ -1,0 +1,125 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * ProjectManager.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer
+ * Project Management
+ * ==========================================================
+ */
+
+var ProjectManager = {
+
+  /**
+   * Cria projeto.
+   */
+  create: function(data) {
+
+    return EntityFactory.create(
+      "PROJECT",
+      {
+
+        name:
+          data.name || "",
+
+        workspace:
+          data.workspace || "",
+
+        agents:
+          [],
+
+        reports:
+          [],
+
+        status:
+          "CREATED"
+
+      }
+    );
+
+  },
+
+
+  /**
+   * Adiciona agente ao projeto.
+   */
+  addAgent: function(entity, agentId) {
+
+    entity.data.agents.push(
+      agentId
+    );
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Adiciona relatório.
+   */
+  addReport: function(entity, reportId) {
+
+    entity.data.reports.push(
+      reportId
+    );
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Inicia projeto.
+   */
+  start: function(entity) {
+
+    entity.data.status =
+      "RUNNING";
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Resumo.
+   */
+  summarize: function(entity) {
+
+    return {
+
+      id:
+        entity.id,
+
+      type:
+        entity.type,
+
+      name:
+        entity.data.name,
+
+      status:
+        entity.data.status,
+
+      agents:
+        entity.data.agents.length,
+
+      reports:
+        entity.data.reports.length
+
+    };
+
+  }
+
+};
