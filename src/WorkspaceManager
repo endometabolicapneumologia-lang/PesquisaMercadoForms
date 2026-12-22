@@ -1,0 +1,105 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * WorkspaceManager.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer
+ * Workspace Management
+ * ==========================================================
+ */
+
+var WorkspaceManager = {
+
+  /**
+   * Cria workspace.
+   */
+  create: function(data) {
+
+    return EntityFactory.create(
+      "WORKSPACE",
+      {
+
+        name:
+          data.name || "",
+
+        owner:
+          data.owner || "",
+
+        projects:
+          [],
+
+        status:
+          "ACTIVE"
+
+      }
+    );
+
+  },
+
+
+  /**
+   * Adiciona projeto ao workspace.
+   */
+  addProject: function(entity, projectId) {
+
+    entity.data.projects.push(
+      projectId
+    );
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Desativa workspace.
+   */
+  deactivate: function(entity) {
+
+    entity.data.status =
+      "INACTIVE";
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Resumo.
+   */
+  summarize: function(entity) {
+
+    return {
+
+      id:
+        entity.id,
+
+      type:
+        entity.type,
+
+      name:
+        entity.data.name,
+
+      owner:
+        entity.data.owner,
+
+      projects:
+        entity.data.projects.length,
+
+      status:
+        entity.data.status
+
+    };
+
+  }
+
+};

@@ -1,0 +1,104 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * UserAccount.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer
+ * User Account Management
+ * ==========================================================
+ */
+
+var UserAccount = {
+
+  /**
+   * Cria uma conta de usuário.
+   */
+  create: function(data) {
+
+    return EntityFactory.create(
+      "USER_ACCOUNT",
+      {
+
+        name:
+          data.name || "",
+
+        email:
+          data.email || "",
+
+        profile:
+          data.profile || "USER",
+
+        status:
+          "ACTIVE",
+
+        createdAt:
+          new Date()
+
+      }
+    );
+
+  },
+
+
+  /**
+   * Atualiza perfil.
+   */
+  updateProfile: function(entity, profile) {
+
+    entity.data.profile =
+      profile;
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Desativa conta.
+   */
+  deactivate: function(entity) {
+
+    entity.data.status =
+      "INACTIVE";
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Resumo.
+   */
+  summarize: function(entity) {
+
+    return {
+
+      id:
+        entity.id,
+
+      type:
+        entity.type,
+
+      name:
+        entity.data.name,
+
+      profile:
+        entity.data.profile,
+
+      status:
+        entity.data.status
+
+    };
+
+  }
+
+};

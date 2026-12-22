@@ -1,0 +1,107 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * ProductAnalytics.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer
+ * Product Analytics
+ * ==========================================================
+ */
+
+var ProductAnalytics = {
+
+  /**
+   * Cria analytics.
+   */
+  create: function(data) {
+
+    return EntityFactory.create(
+      "PRODUCT_ANALYTICS",
+      {
+
+        events:
+          [],
+
+        metrics:
+          data.metrics || {},
+
+        status:
+          "ACTIVE"
+
+      }
+    );
+
+  },
+
+
+  /**
+   * Registra evento.
+   */
+  trackEvent: function(entity, event) {
+
+    entity.data.events.push({
+
+      name:
+        event,
+
+      timestamp:
+        new Date()
+
+    });
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Atualiza métrica.
+   */
+  updateMetric: function(entity, key, value) {
+
+    entity.data.metrics[key] =
+      value;
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Resumo.
+   */
+  summarize: function(entity) {
+
+    return {
+
+      id:
+        entity.id,
+
+      type:
+        entity.type,
+
+      events:
+        entity.data.events.length,
+
+      metrics:
+        Object.keys(
+          entity.data.metrics
+        ).length,
+
+      status:
+        entity.data.status
+
+    };
+
+  }
+
+};
