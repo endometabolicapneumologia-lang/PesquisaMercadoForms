@@ -1,0 +1,117 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * SubscriptionManager.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer
+ * Subscription Management
+ * ==========================================================
+ */
+
+var SubscriptionManager = {
+
+  /**
+   * Cria assinatura.
+   */
+  create: function(data) {
+
+    return EntityFactory.create(
+      "SUBSCRIPTION",
+      {
+
+        user:
+          data.user || "",
+
+        plan:
+          data.plan || "FREE",
+
+        limits:
+          data.limits || {},
+
+        status:
+          "ACTIVE"
+
+      }
+    );
+
+  },
+
+
+  /**
+   * Altera plano.
+   */
+  changePlan: function(entity, plan) {
+
+    entity.data.plan =
+      plan;
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Atualiza limite.
+   */
+  updateLimit: function(entity, key, value) {
+
+    entity.data.limits[key] =
+      value;
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Cancela assinatura.
+   */
+  cancel: function(entity) {
+
+    entity.data.status =
+      "CANCELLED";
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Resumo.
+   */
+  summarize: function(entity) {
+
+    return {
+
+      id:
+        entity.id,
+
+      type:
+        entity.type,
+
+      user:
+        entity.data.user,
+
+      plan:
+        entity.data.plan,
+
+      status:
+        entity.data.status
+
+    };
+
+  }
+
+};
