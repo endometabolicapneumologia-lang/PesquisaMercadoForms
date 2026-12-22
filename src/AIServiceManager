@@ -1,0 +1,114 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * AIServiceManager.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer
+ * AI Service Management
+ * ==========================================================
+ */
+
+var AIServiceManager = {
+
+  /**
+   * Cria serviço de IA.
+   */
+  create: function(data) {
+
+    return EntityFactory.create(
+      "AI_SERVICE",
+      {
+
+        project:
+          data.project || "",
+
+        service:
+          data.service || "",
+
+        executions:
+          [],
+
+        status:
+          "READY"
+
+      }
+    );
+
+  },
+
+
+  /**
+   * Executa serviço.
+   */
+  execute: function(entity, execution) {
+
+    entity.data.executions.push({
+
+      value:
+        execution,
+
+      timestamp:
+        new Date()
+
+    });
+
+    entity.data.status =
+      "RUNNING";
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Finaliza execução.
+   */
+  complete: function(entity) {
+
+    entity.data.status =
+      "COMPLETED";
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Resumo.
+   */
+  summarize: function(entity) {
+
+    return {
+
+      id:
+        entity.id,
+
+      type:
+        entity.type,
+
+      project:
+        entity.data.project,
+
+      service:
+        entity.data.service,
+
+      executions:
+        entity.data.executions.length,
+
+      status:
+        entity.data.status
+
+    };
+
+  }
+
+};
