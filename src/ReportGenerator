@@ -1,0 +1,105 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * ReportGenerator.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer
+ * Report Generation
+ * ==========================================================
+ */
+
+var ReportGenerator = {
+
+  /**
+   * Cria relatório.
+   */
+  create: function(data) {
+
+    return EntityFactory.create(
+      "REPORT",
+      {
+
+        project:
+          data.project || "",
+
+        title:
+          data.title || "",
+
+        insights:
+          [],
+
+        status:
+          "CREATED"
+
+      }
+    );
+
+  },
+
+
+  /**
+   * Adiciona insight.
+   */
+  addInsight: function(entity, insight) {
+
+    entity.data.insights.push(
+      insight
+    );
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Gera relatório.
+   */
+  generate: function(entity) {
+
+    entity.data.status =
+      "GENERATED";
+
+    entity.updatedAt =
+      new Date();
+
+    return entity;
+
+  },
+
+
+  /**
+   * Resumo.
+   */
+  summarize: function(entity) {
+
+    return {
+
+      id:
+        entity.id,
+
+      type:
+        entity.type,
+
+      title:
+        entity.data.title,
+
+      project:
+        entity.data.project,
+
+      insights:
+        entity.data.insights.length,
+
+      status:
+        entity.data.status
+
+    };
+
+  }
+
+};
