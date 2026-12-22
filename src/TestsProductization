@@ -1,0 +1,184 @@
+/**
+ * ==========================================================
+ * PesquisaMercadoForms
+ *
+ * TestsProductization.gs
+ *
+ * Version: 3.1.0
+ *
+ * Productization Layer Tests
+ * ==========================================================
+ */
+
+var TestsProductization = {
+
+  runAll: function() {
+
+    Logger.log(
+      "Iniciando Productization Layer Tests"
+    );
+
+
+    var user =
+      UserAccount.create({
+
+        name:
+          "Demo User",
+
+        email:
+          "demo@test.com"
+
+      });
+
+
+    Logger.log(
+      UserAccount.summarize(user)
+    );
+
+
+    var workspace =
+      WorkspaceManager.create({
+
+        name:
+          "Demo Workspace",
+
+        owner:
+          user.id
+
+      });
+
+
+    Logger.log(
+      WorkspaceManager.summarize(workspace)
+    );
+
+
+    var project =
+      ProjectManager.create({
+
+        name:
+          "Market Research Project",
+
+        workspace:
+          workspace.id
+
+      });
+
+
+    project =
+      ProjectManager.start(project);
+
+
+    Logger.log(
+      ProjectManager.summarize(project)
+    );
+
+
+    var aiService =
+      AIServiceManager.create({
+
+        project:
+          project.id,
+
+        service:
+          "MARKET_ANALYSIS"
+
+      });
+
+
+    aiService =
+      AIServiceManager.execute(
+        aiService,
+        "Market analysis execution"
+      );
+
+
+    aiService =
+      AIServiceManager.complete(
+        aiService
+      );
+
+
+    Logger.log(
+      AIServiceManager.summarize(aiService)
+    );
+
+
+    var report =
+      ReportGenerator.create({
+
+        project:
+          project.id,
+
+        title:
+          "Executive Market Report"
+
+      });
+
+
+    report =
+      ReportGenerator.addInsight(
+        report,
+        "High opportunity segment"
+      );
+
+
+    report =
+      ReportGenerator.generate(
+        report
+      );
+
+
+    Logger.log(
+      ReportGenerator.summarize(report)
+    );
+
+
+    var subscription =
+      SubscriptionManager.create({
+
+        user:
+          user.id,
+
+        plan:
+          "PRO"
+
+      });
+
+
+    Logger.log(
+      SubscriptionManager.summarize(subscription)
+    );
+
+
+    var analytics =
+      ProductAnalytics.create({});
+
+
+    analytics =
+      ProductAnalytics.trackEvent(
+        analytics,
+        "PROJECT_CREATED"
+      );
+
+
+    analytics =
+      ProductAnalytics.updateMetric(
+        analytics,
+        "activeUsers",
+        1
+      );
+
+
+    Logger.log(
+      ProductAnalytics.summarize(analytics)
+    );
+
+
+    Logger.log(
+      "Productization Layer funcionando"
+    );
+
+  }
+
+};
