@@ -1,4 +1,26 @@
-## [3.1.0] - Productization Layer
+## [3.2.0] - Commercial MVP
+
+### Added
+
+- User onboarding workflow
+- Customer profile management
+- Pricing engine
+- Usage limiter
+- Customer portal
+- MVP dashboard
+- Commercial MVP integration tests
+
+### Validation
+
+- Apps Script integration tests executed successfully
+- Commercial MVP test suite completed
+
+### Architecture
+
+- Introduced Commercial MVP layer
+- Added onboarding and customer lifecycle foundation
+- Added pricing and usage control
+- Added customer portal and business dashboard## [3.1.0] - Productization Layer
 
 ### Added
 
