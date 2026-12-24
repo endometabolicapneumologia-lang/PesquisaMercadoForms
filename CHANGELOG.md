@@ -1,4 +1,27 @@
-## [3.2.0] - Commercial MVP
+## [3.3.0] - Customer Intelligence
+
+### Added
+
+- Customer insights management
+- Customer behavior analysis
+- Engagement scoring system
+- Customer retention engine
+- Customer recommendation engine
+- Customer intelligence dashboard
+- Customer Intelligence integration tests
+
+### Validation
+
+- Apps Script integration tests executed successfully
+- Customer Intelligence test suite completed
+
+### Architecture
+
+- Introduced Customer Intelligence layer
+- Added customer behavior monitoring
+- Added engagement and retention intelligence
+- Added personalized customer recommendations
+- Added customer intelligence dashboard## [3.2.0] - Commercial MVP
 
 ### Added
 
